@@ -1,0 +1,57 @@
+pos-system/
+│
+├── 📄 docker-compose.yml           # Cấu hình Docker Compose (5 services)
+├── 📄 README.md                    # Tài liệu dự án
+├── 📄 start.sh                     # Script khởi động nhanh
+│
+├── 📂 database/                    # Database initialization
+│   └── init/
+│       └── 01-schema.sql          # Schema + data mẫu (8 tables)
+│
+├── 📂 backend/                     # Backend API (Node.js + Express)
+│   ├── 📄 Dockerfile              # Docker config cho backend
+│   ├── 📄 package.json            # Dependencies
+│   ├── 📄 .env.example            # Environment variables mẫu
+│   │
+│   └── src/
+│       ├── 📄 server.js           # Entry point, Express setup
+│       │
+│       ├── config/                 # Configuration
+│       │   └── database.js        # Sequelize connection
+│       │
+│       ├── models/                 # Sequelize ORM Models (8 models)
+│       │   ├── index.js           # Model associations
+│       │   ├── Branch.js          # Chi nhánh
+│       │   ├── User.js            # Người dùng (admin/manager/cashier)
+│       │   ├── Category.js        # Danh mục sản phẩm
+│       │   ├── Product.js         # Sản phẩm
+│       │   ├── Inventory.js       # Tồn kho theo chi nhánh
+│       │   ├── SalesOrder.js      # Đơn bán hàng
+│       │   ├── SalesOrderItem.js  # Chi tiết đơn hàng
+│       │   └── DailySummary.js    # Tổng hợp ngày
+│       │
+│       ├── controllers/            # Business Logic
+│       │   ├── auth.controller.js    # Login, profile, change password
+│       │   ├── product.controller.js # CRUD products, search, bulk import
+│       │   └── sales.controller.js   # Create sale, reports, summary
+│       │
+│       ├── routes/                 # API Endpoints
+│       │   ├── auth.routes.js        # /api/auth/*
+│       │   ├── branch.routes.js      # /api/branches/*
+│       │   ├── user.routes.js        # /api/users/*
+│       │   ├── category.routes.js    # /api/categories/*
+│       │   ├── product.routes.js     # /api/products/*
+│       │   ├── inventory.routes.js   # /api/inventory/*
+│       │   ├── sales.routes.js       # /api/sales/*
+│       │   └── report.routes.js      # /api/reports/*
+│       │
+│       ├── middleware/             # Middleware
+│       │   └── auth.js            # JWT authentication + authorization
+│       │
+│       └── utils/                  # Utilities (empty, reserved)
+│
+├── 📂 frontend-admin/              # Frontend Admin (React) - Chưa tạo
+│   └── (reserved)
+│
+└── 📂 frontend-pos/                # Frontend POS (React) - Chưa tạo
+    └── (reserved)
